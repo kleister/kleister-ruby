@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.0](https://github.com/kleister/kleister-ruby/compare/v4.0.1...v4.1.0) (2026-11-30)
+
+### Dependencies
+
+* **minor:** update dependency rubocop to '~> 1.93.0' ([#248](https://github.com/kleister/kleister-ruby/issues/248)) ([2fa68bb](https://github.com/kleister/kleister-ruby/commit/2fa68bb74710792b49a4db47f4cbddeb01ea6f99))
+* **mise:** update dependency prek to v0.5.12 ([#249](https://github.com/kleister/kleister-ruby/issues/249)) ([1ba08eb](https://github.com/kleister/kleister-ruby/commit/1ba08eb4ded5e5e9048cdce5d49b898faf0ea301))
+
 ## [4.0.1](https://github.com/kleister/kleister-ruby/compare/v4.0.0...v4.0.1) (2026-11-23)
 
 * **mise:** lock file maintenance ([#247](https://github.com/kleister/kleister-ruby/issues/247)) ([0f8ed28](https://github.com/kleister/kleister-ruby/commit/0f8ed28cbe952c341c2507b44ac76ef193d09cfc))
