@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.1](https://github.com/kleister/kleister-ruby/compare/v4.1.0...v4.1.1) (2026-12-07)
+
+### Dependencies
+
+* **mise:** update dependency prek to v0.6.0 ([#250](https://github.com/kleister/kleister-ruby/issues/250)) ([dc0004f](https://github.com/kleister/kleister-ruby/commit/dc0004fa0979390264ee2c0d47a8b6dc61985b25))
+* **mise:** update dependency prek to v0.6.1 ([#252](https://github.com/kleister/kleister-ruby/issues/252)) ([b062843](https://github.com/kleister/kleister-ruby/commit/b0628434c3a87b4a1023c62b53bccf9d911f5b39))
+* **patch:** update dependency rexml to v3.4.5 ([#251](https://github.com/kleister/kleister-ruby/issues/251)) ([d281ca6](https://github.com/kleister/kleister-ruby/commit/d281ca6a93dab799ed43dbf283368e08ba62d624))
+
 ## [4.1.0](https://github.com/kleister/kleister-ruby/compare/v4.0.1...v4.1.0) (2026-11-30)
 
 ### Dependencies
