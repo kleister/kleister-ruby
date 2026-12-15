@@ -1,5 +1,15 @@
 # Changelog
 
+## [4.2.0](https://github.com/kleister/kleister-ruby/compare/v4.1.1...v4.2.0) (2026-12-15)
+
+* **locks:** lock file maintenance ([#256](https://github.com/kleister/kleister-ruby/issues/256)) ([3d04dec](https://github.com/kleister/kleister-ruby/commit/3d04dec34956e7fa0bf1484c9e0e7de90d3ec9ad))
+
+### Dependencies
+
+* **minor:** update dependency faraday to '~> 2.16.0' ([#255](https://github.com/kleister/kleister-ruby/issues/255)) ([bdad8a0](https://github.com/kleister/kleister-ruby/commit/bdad8a0d44596dae397cd9d17aee48ee90102836))
+* **patch:** update dependency rexml to v3.4.6 ([#253](https://github.com/kleister/kleister-ruby/issues/253)) ([1d359a3](https://github.com/kleister/kleister-ruby/commit/1d359a3c4640a16a0a6603129ab07ad8efc526ec))
+* **patch:** update dependency rexml to v3.4.7 ([#254](https://github.com/kleister/kleister-ruby/issues/254)) ([37e4138](https://github.com/kleister/kleister-ruby/commit/37e41382930f47827f41fb5971d4942302d1722d))
+
 ## [4.1.1](https://github.com/kleister/kleister-ruby/compare/v4.1.0...v4.1.1) (2026-12-07)
 
 ### Dependencies
