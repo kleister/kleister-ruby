@@ -8,5 +8,5 @@
 # Generator version: 7.17.0
 
 module Kleister
-  VERSION = '4.2.0'.freeze
+  VERSION = '4.3.0'.freeze
 end

@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    kleister (4.2.0)
+    kleister (4.3.0)
       faraday (~> 2.16.0)
       faraday-multipart (~> 1.2.0)
       logger (~> 1.7.0)

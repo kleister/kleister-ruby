@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.3.0](https://github.com/kleister/kleister-ruby/compare/v4.2.0...v4.3.0) (2026-12-21)
+
+* **locks:** lock file maintenance ([c905bc1](https://github.com/kleister/kleister-ruby/commit/c905bc1be00e43105113964fe2b1031c77e9290b))
+
+### Dependencies
+
+* **minor:** update dependency rexml to v3.5.0 ([#259](https://github.com/kleister/kleister-ruby/issues/259)) ([4cd9986](https://github.com/kleister/kleister-ruby/commit/4cd998655abb78e5831932c0c9223e73c635e4e8))
+* **mise:** update dependency prek to v0.6.2 ([5fa7ec6](https://github.com/kleister/kleister-ruby/commit/5fa7ec61e2dfb5d0facf556545a0c578fc91585d))
+* **patch:** update dependency rexml to v3.4.8 ([#257](https://github.com/kleister/kleister-ruby/issues/257)) ([d92dec0](https://github.com/kleister/kleister-ruby/commit/d92dec0521b56833dcc95b8dd174c20940b85aef))
+* **patch:** update dependency rexml to v3.4.9 ([#258](https://github.com/kleister/kleister-ruby/issues/258)) ([e16033c](https://github.com/kleister/kleister-ruby/commit/e16033c8ff9d307056e359857ad61da25eb8ea6b))
+
 ## [4.2.0](https://github.com/kleister/kleister-ruby/compare/v4.1.1...v4.2.0) (2026-12-15)
 
 * **locks:** lock file maintenance ([#256](https://github.com/kleister/kleister-ruby/issues/256)) ([3d04dec](https://github.com/kleister/kleister-ruby/commit/3d04dec34956e7fa0bf1484c9e0e7de90d3ec9ad))
