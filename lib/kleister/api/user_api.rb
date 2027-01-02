@@ -72,7 +72,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.attach_user_to_group',
@@ -145,7 +145,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.attach_user_to_mod',
@@ -218,7 +218,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.attach_user_to_pack',
@@ -285,7 +285,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'User'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.create_user',
@@ -347,7 +347,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.delete_user',
@@ -420,7 +420,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.delete_user_from_group',
@@ -493,7 +493,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.delete_user_from_mod',
@@ -566,7 +566,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.delete_user_from_pack',
@@ -648,7 +648,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'ListUserGroups200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.list_user_groups',
@@ -730,7 +730,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'ListUserMods200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.list_user_mods',
@@ -812,7 +812,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'ListUserPacks200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.list_user_packs',
@@ -887,7 +887,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'ListUsers200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.list_users',
@@ -960,7 +960,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.permit_user_group',
@@ -1033,7 +1033,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.permit_user_mod',
@@ -1106,7 +1106,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.permit_user_pack',
@@ -1168,7 +1168,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'User'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.show_user',
@@ -1241,7 +1241,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'User'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.update_user',

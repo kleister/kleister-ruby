@@ -12,14 +12,14 @@ require 'date'
 require 'time'
 
 module Kleister
-  class LoginAuthRequest
-    attr_accessor :username, :password
+  class CreateServiceAccountRequest
+    attr_accessor :username, :fullname
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         username: :username,
-        password: :password
+        fullname: :fullname
       }
     end
 
@@ -32,7 +32,7 @@ module Kleister
     def self.openapi_types
       {
         username: :String,
-        password: :String
+        fullname: :String
       }
     end
 
@@ -46,13 +46,13 @@ module Kleister
     # @param [Hash] attributes Model attributes in the form of hash
     def initialize(attributes = {})
       unless attributes.is_a?(Hash)
-        raise ArgumentError, 'The input argument (attributes) must be a hash in `Kleister::LoginAuthRequest` initialize method'
+        raise ArgumentError, 'The input argument (attributes) must be a hash in `Kleister::CreateServiceAccountRequest` initialize method'
       end
 
       # check to see if the attribute exists and convert string to symbol for hash key
       attributes = attributes.each_with_object({}) do |(k, v), h|
         unless self.class.attribute_map.key?(k.to_sym)
-          raise ArgumentError, "`#{k}` is not a valid attribute in `Kleister::LoginAuthRequest`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
+          raise ArgumentError, "`#{k}` is not a valid attribute in `Kleister::CreateServiceAccountRequest`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
         end
 
         h[k.to_sym] = v
@@ -62,9 +62,9 @@ module Kleister
                         attributes[:username]
                       end
 
-      self.password = if attributes.key?(:password)
-                        attributes[:password]
-                      end
+      if attributes.key?(:fullname)
+        self.fullname = attributes[:fullname]
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -76,10 +76,6 @@ module Kleister
         invalid_properties.push('invalid value for "username", username cannot be nil.')
       end
 
-      if @password.nil?
-        invalid_properties.push('invalid value for "password", password cannot be nil.')
-      end
-
       invalid_properties
     end
 
@@ -88,7 +84,6 @@ module Kleister
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @username.nil?
-      return false if @password.nil?
 
       true
     end
@@ -100,7 +95,7 @@ module Kleister
 
       self.class == other.class &&
         username == other.username &&
-        password == other.password
+        fullname == other.fullname
     end
 
     # @see the `==` method
@@ -112,7 +107,7 @@ module Kleister
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [username, password].hash
+      [username, fullname].hash
     end
 
     # Builds the object from hash

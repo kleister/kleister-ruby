@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **id** | **String** |  | [optional][readonly] |
+| **id** | **String** | A ULID | [optional][readonly] |
 | **avatar** | [**ModAvatar**](ModAvatar.md) |  | [optional] |
 | **slug** | **String** |  | [optional] |
 | **name** | **String** |  | [optional] |

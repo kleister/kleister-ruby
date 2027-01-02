@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **id** | **String** |  | [optional] |
+| **id** | **String** | A ULID | [optional] |
 | **username** | **String** |  | [optional] |
 | **password** | **String** |  | [optional] |
 | **email** | **String** |  | [optional] |
@@ -12,6 +12,7 @@
 | **profile** | **String** |  | [optional] |
 | **admin** | **Boolean** |  | [optional] |
 | **active** | **Boolean** |  | [optional] |
+| **kind** | **String** |  | [optional][readonly] |
 | **created_at** | **Time** |  | [optional][readonly] |
 | **updated_at** | **Time** |  | [optional][readonly] |
 | **auths** | [**Array&lt;UserAuth&gt;**](UserAuth.md) |  | [optional][readonly] |
@@ -30,6 +31,7 @@ instance = Kleister::User.new(
   profile: null,
   admin: null,
   active: null,
+  kind: null,
   created_at: null,
   updated_at: null,
   auths: null

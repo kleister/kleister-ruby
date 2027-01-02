@@ -12,13 +12,22 @@ require 'date'
 require 'time'
 
 module Kleister
-  class RedirectAuthRequest
-    attr_accessor :token
+  # A non-interactive user for automation
+  class ServiceAccount
+    # A ULID
+    attr_accessor :id
+
+    attr_accessor :username, :fullname, :active, :created_at, :updated_at
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        token: :token
+        id: :id,
+        username: :username,
+        fullname: :fullname,
+        active: :active,
+        created_at: :created_at,
+        updated_at: :updated_at
       }
     end
 
@@ -30,7 +39,12 @@ module Kleister
     # Attribute type mapping.
     def self.openapi_types
       {
-        token: :String
+        id: :String,
+        username: :String,
+        fullname: :String,
+        active: :Boolean,
+        created_at: :Time,
+        updated_at: :Time
       }
     end
 
@@ -44,21 +58,41 @@ module Kleister
     # @param [Hash] attributes Model attributes in the form of hash
     def initialize(attributes = {})
       unless attributes.is_a?(Hash)
-        raise ArgumentError, 'The input argument (attributes) must be a hash in `Kleister::RedirectAuthRequest` initialize method'
+        raise ArgumentError, 'The input argument (attributes) must be a hash in `Kleister::ServiceAccount` initialize method'
       end
 
       # check to see if the attribute exists and convert string to symbol for hash key
       attributes = attributes.each_with_object({}) do |(k, v), h|
         unless self.class.attribute_map.key?(k.to_sym)
-          raise ArgumentError, "`#{k}` is not a valid attribute in `Kleister::RedirectAuthRequest`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
+          raise ArgumentError, "`#{k}` is not a valid attribute in `Kleister::ServiceAccount`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
         end
 
         h[k.to_sym] = v
       end
 
-      self.token = if attributes.key?(:token)
-                     attributes[:token]
-                   end
+      self.id = if attributes.key?(:id)
+                  attributes[:id]
+                end
+
+      self.username = if attributes.key?(:username)
+                        attributes[:username]
+                      end
+
+      if attributes.key?(:fullname)
+        self.fullname = attributes[:fullname]
+      end
+
+      self.active = if attributes.key?(:active)
+                      attributes[:active]
+                    end
+
+      if attributes.key?(:created_at)
+        self.created_at = attributes[:created_at]
+      end
+
+      if attributes.key?(:updated_at)
+        self.updated_at = attributes[:updated_at]
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -66,8 +100,24 @@ module Kleister
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = []
-      if @token.nil?
-        invalid_properties.push('invalid value for "token", token cannot be nil.')
+      if @id.nil?
+        invalid_properties.push('invalid value for "id", id cannot be nil.')
+      end
+
+      if @id.to_s.length > 26
+        invalid_properties.push('invalid value for "id", the character length must be smaller than or equal to 26.')
+      end
+
+      if @id.to_s.length < 26
+        invalid_properties.push('invalid value for "id", the character length must be great than or equal to 26.')
+      end
+
+      if @username.nil?
+        invalid_properties.push('invalid value for "username", username cannot be nil.')
+      end
+
+      if @active.nil?
+        invalid_properties.push('invalid value for "active", active cannot be nil.')
       end
 
       invalid_properties
@@ -77,9 +127,31 @@ module Kleister
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      return false if @token.nil?
+      return false if @id.nil?
+      return false if @id.to_s.length > 26
+      return false if @id.to_s.length < 26
+      return false if @username.nil?
+      return false if @active.nil?
 
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] id Value to be assigned
+    def id=(id)
+      if id.nil?
+        raise ArgumentError, 'id cannot be nil'
+      end
+
+      if id.to_s.length > 26
+        raise ArgumentError, 'invalid value for "id", the character length must be smaller than or equal to 26.'
+      end
+
+      if id.to_s.length < 26
+        raise ArgumentError, 'invalid value for "id", the character length must be great than or equal to 26.'
+      end
+
+      @id = id
     end
 
     # Checks equality by comparing each attribute.
@@ -88,7 +160,12 @@ module Kleister
       return true if equal?(other)
 
       self.class == other.class &&
-        token == other.token
+        id == other.id &&
+        username == other.username &&
+        fullname == other.fullname &&
+        active == other.active &&
+        created_at == other.created_at &&
+        updated_at == other.updated_at
     end
 
     # @see the `==` method
@@ -100,7 +177,7 @@ module Kleister
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [token].hash
+      [id, username, fullname, active, created_at, updated_at].hash
     end
 
     # Builds the object from hash

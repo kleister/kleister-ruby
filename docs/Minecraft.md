@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **id** | **String** |  | [optional][readonly] |
+| **id** | **String** | A ULID | [optional][readonly] |
 | **name** | **String** |  | [optional] |
 | **type** | **String** |  | [optional] |
 | **created_at** | **Time** |  | [optional][readonly] |

@@ -12,17 +12,14 @@ require 'date'
 require 'time'
 
 module Kleister
-  # Model to represent auth provider
-  class Provider
-    attr_accessor :name, :driver, :display, :icon
+  class UpdateServiceAccountRequest
+    attr_accessor :fullname, :active
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        name: :name,
-        driver: :driver,
-        display: :display,
-        icon: :icon
+        fullname: :fullname,
+        active: :active
       }
     end
 
@@ -34,10 +31,8 @@ module Kleister
     # Attribute type mapping.
     def self.openapi_types
       {
-        name: :String,
-        driver: :String,
-        display: :String,
-        icon: :String
+        fullname: :String,
+        active: :Boolean
       }
     end
 
@@ -51,32 +46,24 @@ module Kleister
     # @param [Hash] attributes Model attributes in the form of hash
     def initialize(attributes = {})
       unless attributes.is_a?(Hash)
-        raise ArgumentError, 'The input argument (attributes) must be a hash in `Kleister::Provider` initialize method'
+        raise ArgumentError, 'The input argument (attributes) must be a hash in `Kleister::UpdateServiceAccountRequest` initialize method'
       end
 
       # check to see if the attribute exists and convert string to symbol for hash key
       attributes = attributes.each_with_object({}) do |(k, v), h|
         unless self.class.attribute_map.key?(k.to_sym)
-          raise ArgumentError, "`#{k}` is not a valid attribute in `Kleister::Provider`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
+          raise ArgumentError, "`#{k}` is not a valid attribute in `Kleister::UpdateServiceAccountRequest`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
         end
 
         h[k.to_sym] = v
       end
 
-      if attributes.key?(:name)
-        self.name = attributes[:name]
+      if attributes.key?(:fullname)
+        self.fullname = attributes[:fullname]
       end
 
-      if attributes.key?(:driver)
-        self.driver = attributes[:driver]
-      end
-
-      if attributes.key?(:display)
-        self.display = attributes[:display]
-      end
-
-      if attributes.key?(:icon)
-        self.icon = attributes[:icon]
+      if attributes.key?(:active)
+        self.active = attributes[:active]
       end
     end
 
@@ -100,10 +87,8 @@ module Kleister
       return true if equal?(other)
 
       self.class == other.class &&
-        name == other.name &&
-        driver == other.driver &&
-        display == other.display &&
-        icon == other.icon
+        fullname == other.fullname &&
+        active == other.active
     end
 
     # @see the `==` method
@@ -115,7 +100,7 @@ module Kleister
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, driver, display, icon].hash
+      [fullname, active].hash
     end
 
     # Builds the object from hash
