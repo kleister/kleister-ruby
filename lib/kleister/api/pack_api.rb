@@ -78,7 +78,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.attach_build_to_version',
@@ -151,7 +151,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.attach_pack_to_group',
@@ -224,7 +224,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.attach_pack_to_user',
@@ -297,7 +297,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Build'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.create_build',
@@ -364,7 +364,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Pack'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.create_pack',
@@ -432,7 +432,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.delete_build',
@@ -511,7 +511,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.delete_build_from_version',
@@ -573,7 +573,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.delete_pack',
@@ -646,7 +646,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.delete_pack_from_group',
@@ -719,7 +719,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.delete_pack_from_user',
@@ -807,7 +807,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'ListBuildVersions200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.list_build_versions',
@@ -889,7 +889,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'ListBuilds200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.list_builds',
@@ -971,7 +971,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'ListPackGroups200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.list_pack_groups',
@@ -1053,7 +1053,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'ListPackUsers200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.list_pack_users',
@@ -1128,7 +1128,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'ListPacks200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.list_packs',
@@ -1201,7 +1201,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.permit_pack_group',
@@ -1274,7 +1274,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.permit_pack_user',
@@ -1342,7 +1342,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Build'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.show_build',
@@ -1404,7 +1404,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Pack'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.show_pack',
@@ -1483,7 +1483,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Build'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.update_build',
@@ -1556,7 +1556,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Pack'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'PackApi.update_pack',

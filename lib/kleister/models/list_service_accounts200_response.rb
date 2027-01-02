@@ -12,14 +12,16 @@ require 'date'
 require 'time'
 
 module Kleister
-  class AuthToken
-    attr_accessor :token, :expires_at
+  class ListServiceAccounts200Response
+    attr_accessor :total, :limit, :offset, :service_accounts
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        token: :token,
-        expires_at: :expires_at
+        total: :total,
+        limit: :limit,
+        offset: :offset,
+        service_accounts: :service_accounts
       }
     end
 
@@ -31,15 +33,16 @@ module Kleister
     # Attribute type mapping.
     def self.openapi_types
       {
-        token: :String,
-        expires_at: :Time
+        total: :Integer,
+        limit: :Integer,
+        offset: :Integer,
+        service_accounts: :'Array<ServiceAccount>'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-                :expires_at
               ])
     end
 
@@ -47,24 +50,36 @@ module Kleister
     # @param [Hash] attributes Model attributes in the form of hash
     def initialize(attributes = {})
       unless attributes.is_a?(Hash)
-        raise ArgumentError, 'The input argument (attributes) must be a hash in `Kleister::AuthToken` initialize method'
+        raise ArgumentError, 'The input argument (attributes) must be a hash in `Kleister::ListServiceAccounts200Response` initialize method'
       end
 
       # check to see if the attribute exists and convert string to symbol for hash key
       attributes = attributes.each_with_object({}) do |(k, v), h|
         unless self.class.attribute_map.key?(k.to_sym)
-          raise ArgumentError, "`#{k}` is not a valid attribute in `Kleister::AuthToken`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
+          raise ArgumentError, "`#{k}` is not a valid attribute in `Kleister::ListServiceAccounts200Response`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
         end
 
         h[k.to_sym] = v
       end
 
-      self.token = if attributes.key?(:token)
-                     attributes[:token]
+      self.total = if attributes.key?(:total)
+                     attributes[:total]
                    end
 
-      if attributes.key?(:expires_at)
-        self.expires_at = attributes[:expires_at]
+      self.limit = if attributes.key?(:limit)
+                     attributes[:limit]
+                   end
+
+      self.offset = if attributes.key?(:offset)
+                      attributes[:offset]
+                    end
+
+      if attributes.key?(:service_accounts)
+        if (value = attributes[:service_accounts]).is_a?(Array)
+          self.service_accounts = value
+        end
+      else
+        self.service_accounts = nil
       end
     end
 
@@ -73,8 +88,20 @@ module Kleister
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = []
-      if @token.nil?
-        invalid_properties.push('invalid value for "token", token cannot be nil.')
+      if @total.nil?
+        invalid_properties.push('invalid value for "total", total cannot be nil.')
+      end
+
+      if @limit.nil?
+        invalid_properties.push('invalid value for "limit", limit cannot be nil.')
+      end
+
+      if @offset.nil?
+        invalid_properties.push('invalid value for "offset", offset cannot be nil.')
+      end
+
+      if @service_accounts.nil?
+        invalid_properties.push('invalid value for "service_accounts", service_accounts cannot be nil.')
       end
 
       invalid_properties
@@ -84,7 +111,10 @@ module Kleister
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      return false if @token.nil?
+      return false if @total.nil?
+      return false if @limit.nil?
+      return false if @offset.nil?
+      return false if @service_accounts.nil?
 
       true
     end
@@ -95,8 +125,10 @@ module Kleister
       return true if equal?(other)
 
       self.class == other.class &&
-        token == other.token &&
-        expires_at == other.expires_at
+        total == other.total &&
+        limit == other.limit &&
+        offset == other.offset &&
+        service_accounts == other.service_accounts
     end
 
     # @see the `==` method
@@ -108,7 +140,7 @@ module Kleister
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [token, expires_at].hash
+      [total, limit, offset, service_accounts].hash
     end
 
     # Builds the object from hash

@@ -72,7 +72,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'ForgeApi.attach_forge_to_build',
@@ -145,7 +145,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'ForgeApi.delete_forge_from_build',
@@ -227,7 +227,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'ListForgeBuilds200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'ForgeApi.list_forge_builds',
@@ -285,7 +285,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'ListForges200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'ForgeApi.list_forges',
@@ -340,7 +340,7 @@ module Kleister
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'ForgeApi.update_forge',

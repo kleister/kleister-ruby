@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **id** | **String** |  | [optional][readonly] |
+| **id** | **String** | A ULID | [optional][readonly] |
 | **file** | [**VersionFile**](VersionFile.md) |  | [optional] |
 | **mod** | [**Mod**](Mod.md) |  | [optional] |
 | **name** | **String** |  | [optional] |

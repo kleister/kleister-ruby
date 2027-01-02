@@ -14,7 +14,31 @@ require 'time'
 module Kleister
   # Model to represent user
   class User
-    attr_accessor :id, :username, :password, :email, :fullname, :profile, :admin, :active, :created_at, :updated_at, :auths
+    # A ULID
+    attr_accessor :id
+
+    attr_accessor :username, :password, :email, :fullname, :profile, :admin, :active, :kind, :created_at, :updated_at, :auths
+
+    class EnumAttributeValidator
+      attr_reader :datatype, :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -27,6 +51,7 @@ module Kleister
         profile: :profile,
         admin: :admin,
         active: :active,
+        kind: :kind,
         created_at: :created_at,
         updated_at: :updated_at,
         auths: :auths
@@ -49,6 +74,7 @@ module Kleister
         profile: :String,
         admin: :Boolean,
         active: :Boolean,
+        kind: :String,
         created_at: :Time,
         updated_at: :Time,
         auths: :'Array<UserAuth>'
@@ -117,6 +143,10 @@ module Kleister
         self.active = attributes[:active]
       end
 
+      if attributes.key?(:kind)
+        self.kind = attributes[:kind]
+      end
+
       if attributes.key?(:created_at)
         self.created_at = attributes[:created_at]
       end
@@ -134,14 +164,58 @@ module Kleister
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
-      []
+      invalid_properties = []
+      if !@id.nil? && @id.to_s.length > 26
+        invalid_properties.push('invalid value for "id", the character length must be smaller than or equal to 26.')
+      end
+
+      if !@id.nil? && @id.to_s.length < 26
+        invalid_properties.push('invalid value for "id", the character length must be great than or equal to 26.')
+      end
+
+      invalid_properties
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if !@id.nil? && @id.to_s.length > 26
+      return false if !@id.nil? && @id.to_s.length < 26
+
+      kind_validator = EnumAttributeValidator.new('String', %w[human service])
+      return false unless kind_validator.valid?(@kind)
+
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] id Value to be assigned
+    def id=(id)
+      if id.nil?
+        raise ArgumentError, 'id cannot be nil'
+      end
+
+      if id.to_s.length > 26
+        raise ArgumentError, 'invalid value for "id", the character length must be smaller than or equal to 26.'
+      end
+
+      if id.to_s.length < 26
+        raise ArgumentError, 'invalid value for "id", the character length must be great than or equal to 26.'
+      end
+
+      @id = id
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] kind Object to be assigned
+    def kind=(kind)
+      validator = EnumAttributeValidator.new('String', %w[human service])
+      unless validator.valid?(kind)
+        raise ArgumentError, "invalid value for \"kind\", must be one of #{validator.allowable_values}."
+      end
+
+      @kind = kind
     end
 
     # Checks equality by comparing each attribute.
@@ -158,6 +232,7 @@ module Kleister
         profile == other.profile &&
         admin == other.admin &&
         active == other.active &&
+        kind == other.kind &&
         created_at == other.created_at &&
         updated_at == other.updated_at &&
         auths == other.auths
@@ -172,7 +247,7 @@ module Kleister
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, username, password, email, fullname, profile, admin, active, created_at, updated_at, auths].hash
+      [id, username, password, email, fullname, profile, admin, active, kind, created_at, updated_at, auths].hash
     end
 
     # Builds the object from hash

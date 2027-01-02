@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **id** | **String** |  | [optional][readonly] |
+| **id** | **String** | A ULID | [optional][readonly] |
 | **pack** | [**Pack**](Pack.md) |  | [optional] |
 | **minecraft_id** | **String** |  | [optional] |
 | **minecraft** | [**Minecraft**](Minecraft.md) |  | [optional] |
